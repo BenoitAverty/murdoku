@@ -17,9 +17,10 @@ Site 100 % statique (Vite + TypeScript, rendu SVG), déployé sur GitHub Pages.
 
 ## Puzzles
 
-Le dépôt ne contient qu'un puzzle de démonstration original (`src/puzzles/demo.json`). Les puzzles des livres sont
-sous droits : ils ne sont **jamais** versionnés ici. On les garde dans un fichier JSON à part, que chacun charge dans
-l'appli (choisir le fichier, ou coller son contenu) ; il reste dans le navigateur de l'appareil.
+Les recueils de `src/puzzles/*.json` sont intégrés à l'appli et apparaissent à l'accueil : `demo.json` (puzzle
+original) et `livre-volume1.json` (puzzles transcrits du livre *Murdoku* vol. 1, Albin Michel, pour un usage familial).
+Pour en ajouter, créer ou compléter un fichier dans ce dossier. On peut aussi charger un fichier dans l'appli sans
+le versionner (choisir le fichier, ou coller son contenu) ; il reste dans le navigateur de l'appareil.
 
 ### Format (`murdoku/1`)
 
@@ -59,7 +60,7 @@ Vérifier un fichier : `node scripts/validate.ts mon-fichier.json` (Node 22.18+)
 ```sh
 npm install
 npm run dev       # serveur local
-npm run validate  # vérifie les puzzles du dépôt
+npm run validate  # vérifie tous les puzzles de src/puzzles/
 npm run build     # site statique dans dist/
 ```
 

@@ -1,0 +1,577 @@
+{
+  "format": "murdoku/1",
+  "title": "Murdoku, volume 1",
+  "puzzles": [
+    {
+      "id": "v1-tuto",
+      "number": 0,
+      "title": "Pas à pas (tutoriel)",
+      "intro": "Cette affaire compte trois suspects et une victime, sur une scène de crime de 4×4 qui compte deux pièces.",
+      "layout": [
+        "SSSS",
+        "SSSS",
+        "CCCC",
+        "CCCC"
+      ],
+      "rooms": {
+        "S": {
+          "name": "Salon",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#efe7d4"
+          }
+        },
+        "C": {
+          "name": "Chambre",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#ece4d2"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "tv",
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              3,
+              3
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "right"
+        }
+      ],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Austin",
+          "clue": "Il était à côté d'une table.",
+          "color": "#c8553d"
+        },
+        {
+          "id": "B",
+          "name": "Brycen",
+          "clue": "Il était sur un lit.",
+          "color": "#4f7c5a"
+        },
+        {
+          "id": "C",
+          "name": "Charlene",
+          "clue": "Elle était devant une fenêtre.",
+          "color": "#6fa8c9"
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vinny",
+        "clue": "La victime. Il était dans la dernière case restante.",
+        "color": "#d9534f"
+      },
+      "solution": {
+        "V": [
+          0,
+          0
+        ],
+        "A": [
+          1,
+          2
+        ],
+        "C": [
+          2,
+          3
+        ],
+        "B": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "v1-01",
+      "number": 1,
+      "title": "Votre première affaire",
+      "intro": "Celle-ci ne devrait pas être trop compliquée. Appuyez-vous sur votre formation.",
+      "layout": [
+        "SSSCCC",
+        "SSSCCC",
+        "SSSCCC",
+        "EEEMMM",
+        "EEEMMM",
+        "EEEMMM"
+      ],
+      "rooms": {
+        "S": {
+          "name": "Salon",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#cfe9dc"
+          }
+        },
+        "C": {
+          "name": "Chambre",
+          "floor": {
+            "pattern": "planks",
+            "color": "#dcdbe6"
+          }
+        },
+        "E": {
+          "name": "Entrée",
+          "floor": {
+            "pattern": "planks",
+            "color": "#f0e0e4"
+          }
+        },
+        "M": {
+          "name": "Salle à manger",
+          "floor": {
+            "pattern": "diamonds",
+            "color": "#cfe7e3"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "cell": [
+            0,
+            1
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            0,
+            4
+          ],
+          "side": "top"
+        }
+      ],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Axel",
+          "clue": "Il était devant une fenêtre.",
+          "color": "#b5533c"
+        },
+        {
+          "id": "B",
+          "name": "Bella",
+          "clue": "Elle était dans l'entrée.",
+          "color": "#3f8a4f"
+        },
+        {
+          "id": "C",
+          "name": "Cora",
+          "clue": "Elle était sur le tapis.",
+          "color": "#5fb3b3"
+        },
+        {
+          "id": "D",
+          "name": "Douglas",
+          "clue": "Il était sur le lit.",
+          "color": "#5c6fa8"
+        },
+        {
+          "id": "E",
+          "name": "Ella",
+          "clue": "Elle était à côté d'une plante.",
+          "color": "#7a4f9a"
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vincent",
+        "clue": "La victime. Il était dans la dernière case restante.",
+        "color": "#d0694f"
+      },
+      "solution": {
+        "A": [
+          0,
+          1
+        ],
+        "C": [
+          1,
+          2
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "V": [
+          3,
+          3
+        ],
+        "B": [
+          4,
+          0
+        ],
+        "E": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "id": "v1-07",
+      "number": 7,
+      "title": "Le café",
+      "intro": "Le nom sur le café de la victime était « Lyndsey »… Ne laissons pas le barista remplir l'acte de décès.",
+      "layout": [
+        "BBBBTT",
+        "BBBBTT",
+        "BBBBSS",
+        "SSSSSS",
+        "SSSSSS",
+        "SSSSSS"
+      ],
+      "rooms": {
+        "B": {
+          "name": "Bar",
+          "floor": {
+            "pattern": "bricks",
+            "color": "#dfe3ec"
+          }
+        },
+        "T": {
+          "name": "Toilettes",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#f5f3f5"
+          }
+        },
+        "S": {
+          "name": "Salle principale",
+          "floor": {
+            "pattern": "diamonds",
+            "color": "#e5dbe6"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "counter",
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "register",
+          "cells": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "windows": [],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Abigail",
+          "clue": "Elle était à côté d'une plante. Elle n'était pas assise dans un fauteuil.",
+          "color": "#6b4f8a"
+        },
+        {
+          "id": "B",
+          "name": "Barbara",
+          "clue": "Elle était à côté de la caisse enregistreuse.",
+          "color": "#5a4a7a"
+        },
+        {
+          "id": "C",
+          "name": "Chloe",
+          "clue": "Elle était dans la deuxième colonne.",
+          "color": "#a07aa8"
+        },
+        {
+          "id": "D",
+          "name": "Dwayne",
+          "clue": "Il était au nord de Chloe. Il était dans la salle principale.",
+          "color": "#5d5a8f"
+        },
+        {
+          "id": "E",
+          "name": "Everett",
+          "clue": "Il était assis sur un fauteuil. Il n'était pas à côté d'une table.",
+          "color": "#6a5a9a"
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vander",
+        "clue": "La victime. Il était dans la dernière case restante, seul avec le meurtrier.",
+        "color": "#c0634a"
+      },
+      "solution": {
+        "B": [
+          2,
+          0
+        ],
+        "V": [
+          1,
+          2
+        ],
+        "E": [
+          0,
+          5
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          4,
+          1
+        ],
+        "A": [
+          5,
+          3
+        ]
+      }
+    }
+  ]
+}

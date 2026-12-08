@@ -2,7 +2,7 @@ import './style.css';
 import type { Puzzle } from './model.ts';
 import { mountPlay } from './play.ts';
 import { hasProgress, loadProgress } from './progress.ts';
-import { addFile, allPuzzles, demoFile, loadedFiles, removeFile } from './store.ts';
+import { addFile, allPuzzles, builtinFiles, extraPuzzles, loadedFiles, removeFile } from './store.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -18,15 +18,15 @@ function renderHome(message: { errors?: string[]; ok?: string } = {}) {
   app.innerHTML = `
     <header class="top"><h1>Murdoku</h1></header>
     <main class="home">
-      <section>
-        <h2>${esc(demoFile.title ?? 'Démonstration')}</h2>
-        <ul class="list">${demoFile.puzzles.map(puzzleLink).join('')}</ul>
-      </section>
+      ${builtinFiles
+        .map((f) => `<section><h2>${esc(f.title ?? 'Puzzles')}</h2><ul class="list">${f.puzzles.map(puzzleLink).join('')}</ul></section>`)
+        .join('')}
       ${files
+        .filter((f) => extraPuzzles(f.file).length > 0)
         .map(
           (f) => `<section>
             <h2>${esc(f.file.title ?? f.name)} <button class="link" data-remove="${esc(f.name)}">retirer</button></h2>
-            <ul class="list">${f.file.puzzles.map(puzzleLink).join('')}</ul>
+            <ul class="list">${extraPuzzles(f.file).map(puzzleLink).join('')}</ul>
           </section>`,
         )
         .join('')}

@@ -1,6 +1,5 @@
 import type { Puzzle, PuzzleFile } from './model.ts';
 import { validateFile } from './validate.ts';
-import demo from './puzzles/demo.json';
 
 const STORAGE_KEY = 'murdoku.files';
 
@@ -50,8 +49,18 @@ export function removeFile(name: string) {
   save(loadedFiles().filter((f) => f.name !== name));
 }
 
-export const demoFile = demo as unknown as PuzzleFile;
+/** Recueils intégrés à l'appli : tous les fichiers de src/puzzles/, démo en premier. */
+export const builtinFiles: PuzzleFile[] = Object.entries(
+  import.meta.glob<PuzzleFile>('./puzzles/*.json', { eager: true, import: 'default' }),
+)
+  .sort(([a], [b]) => (a.includes('demo') ? -1 : b.includes('demo') ? 1 : a.localeCompare(b)))
+  .map(([, f]) => f);
+
+const builtinIds = new Set(builtinFiles.flatMap((f) => f.puzzles.map((p) => p.id)));
+
+/** Puzzles d'un fichier chargé, sans ceux déjà intégrés à l'appli. */
+export const extraPuzzles = (f: PuzzleFile) => f.puzzles.filter((p) => !builtinIds.has(p.id));
 
 export function allPuzzles(): Puzzle[] {
-  return [...demoFile.puzzles, ...loadedFiles().flatMap((f) => f.file.puzzles)];
+  return [...builtinFiles.flatMap((f) => f.puzzles), ...loadedFiles().flatMap((f) => extraPuzzles(f.file))];
 }
