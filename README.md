@@ -3,7 +3,8 @@
 Version numérique, pour jouer chacun sur son appareil, du jeu de logique Murdoku : placer chaque personne sur une
 grille découpée en pièces (une par ligne, une par colonne) puis trouver le meurtrier.
 
-Site 100 % statique (Vite + TypeScript, rendu SVG), déployé sur GitHub Pages.
+Site 100 % statique (Vite + TypeScript, rendu SVG), hébergé sur Cloudflare Workers derrière un mot de passe
+(voir « Hébergement » plus bas).
 
 ## Jouer
 
@@ -75,6 +76,12 @@ npm run build     # site statique dans dist/
 
 ## Hébergement
 
-Le workflow `.github/workflows/pages.yml` publie `dist/` sur GitHub Pages à chaque push sur `main`. Sur un compte
-GitHub gratuit, il faut que le dépôt soit public, puis activer Pages avec la source « GitHub Actions »
-(Settings → Pages).
+L'appli est servie par un Worker Cloudflare (`wrangler.jsonc`, `worker/index.js`) qui demande un mot de passe
+(authentification HTTP Basic : identifiant libre, seul le mot de passe compte) avant de renvoyer les fichiers de
+`dist`. Chaque push sur `main` la redéploie (`.github/workflows/deploy.yml`), à partir de trois secrets GitHub :
+
+- `CLOUDFLARE_API_TOKEN` : jeton d'API Cloudflare avec le droit « Workers Scripts : Edit » ;
+- `CLOUDFLARE_ACCOUNT_ID` : identifiant du compte Cloudflare ;
+- `APP_PASSWORD` : le mot de passe de l'appli. Pour le changer, modifier le secret puis relancer le workflow.
+
+Sans `APP_PASSWORD`, le Worker refuse toutes les requêtes.

@@ -26,3 +26,5 @@ dist-ssr
 # Puzzles transcrits depuis le livre : sous droits, ne jamais les publier
 *.prive.json
 prive/
+.wrangler
+.dev.vars
