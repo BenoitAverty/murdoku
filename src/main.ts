@@ -1,7 +1,13 @@
+import '@fontsource/zilla-slab/latin-400.css';
+import '@fontsource/zilla-slab/latin-700.css';
+import '@fontsource/dancing-script/latin-700.css';
+import '@fontsource/poppins/latin-700.css';
+import '@fontsource/oswald/latin-500.css';
 import './style.css';
 import type { Puzzle } from './model.ts';
 import { mountPlay } from './play.ts';
 import { hasProgress, loadProgress } from './progress.ts';
+import { allThemes, currentTheme, loadThemes, setTheme } from './theme.ts';
 import { addFile, allPuzzles, builtinFiles, extraPuzzles, loadedFiles, removeFile } from './store.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -30,6 +36,12 @@ function renderHome(message: { errors?: string[]; ok?: string } = {}) {
           </section>`,
         )
         .join('')}
+      <section class="settings">
+        <h2>Apparence</h2>
+        <label>Thème des objets et des sols
+          <select data-theme>${allThemes().map((t) => `<option value="${esc(t.id)}"${t.id === currentTheme().id ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+        </label>
+      </section>
       <section class="load">
         <h2>Ajouter des puzzles</h2>
         <label class="button">Choisir un fichier (.json)
@@ -58,12 +70,19 @@ function renderHome(message: { errors?: string[]; ok?: string } = {}) {
     const text = app.querySelector<HTMLTextAreaElement>('textarea')!.value.trim();
     if (text) load(undefined, text);
   });
+  app.querySelector<HTMLSelectElement>('[data-theme]')!.addEventListener('change', (e) => setTheme((e.target as HTMLSelectElement).value));
   app.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((b) =>
     b.addEventListener('click', () => {
       removeFile(b.dataset.remove!);
       renderHome();
     }),
   );
+}
+
+/** Teinte de page claire tirée de la première pièce, comme les pages colorées du livre. */
+function pageColor(p: Puzzle): string {
+  const first = Object.values(p.rooms)[0]?.floor.color ?? '#f6f3f7';
+  return `color-mix(in srgb, ${first} 35%, #faf8fb)`;
 }
 
 let cleanup: (() => void) | undefined;
@@ -74,8 +93,9 @@ function route() {
   const p = m && allPuzzles().find((x) => x.id === decodeURIComponent(m[1]));
   if (p) cleanup = mountPlay(app, p);
   else renderHome();
+  document.body.style.setProperty('--page', p ? pageColor(p) : '');
   window.scrollTo(0, 0);
 }
 
 window.addEventListener('hashchange', route);
-route();
+loadThemes().then(route);

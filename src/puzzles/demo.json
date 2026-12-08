@@ -6,32 +6,205 @@
       "id": "demo-1",
       "title": "Affaire de démonstration",
       "intro": "Un petit puzzle original pour essayer l'appli. Chargez votre propre fichier pour jouer aux autres.",
-      "layout": ["KKKBB", "KKKBB", "LLLBB", "LLLLL", "LLLLL"],
+      "layout": [
+        "KKKBB",
+        "KKKBB",
+        "LLLBB",
+        "LLLLL",
+        "LLLLL"
+      ],
       "rooms": {
-        "K": { "name": "Cuisine", "floor": { "pattern": "checker", "color": "#f3dcd6" } },
-        "B": { "name": "Bureau", "floor": { "pattern": "planks", "color": "#ecdfc6" } },
-        "L": { "name": "Salon", "floor": { "pattern": "tiles", "color": "#e1ecd8" }, "label": [4, 4] }
+        "K": {
+          "name": "Cuisine",
+          "floor": {
+            "pattern": "checker",
+            "color": "#f3dcd6"
+          }
+        },
+        "B": {
+          "name": "Bureau",
+          "floor": {
+            "pattern": "planks",
+            "color": "#ecdfc6"
+          }
+        },
+        "L": {
+          "name": "Salon",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#e1ecd8"
+          },
+          "label": [
+            4,
+            4
+          ]
+        }
       },
       "objects": [
-        { "type": "table", "cells": [[0, 1]] },
-        { "type": "plant", "cells": [[1, 0]] },
-        { "type": "shelf", "cells": [[0, 4]] },
-        { "type": "armchair", "cells": [[1, 3]] },
-        { "type": "tv", "cells": [[2, 3]] },
-        { "type": "rug", "cells": [[3, 1]] },
-        { "type": "table", "cells": [[3, 3], [3, 4]] },
-        { "type": "plant", "cells": [[4, 0]] },
-        { "type": "armchair", "cells": [[4, 2]] }
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "tv",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              4,
+              2
+            ]
+          ]
+        }
       ],
-      "windows": [{ "cell": [0, 3], "side": "top" }],
+      "windows": [
+        {
+          "cell": [
+            0,
+            3
+          ],
+          "side": "top"
+        }
+      ],
       "suspects": [
-        { "id": "A", "name": "Anatole", "clue": "Il était assis dans un fauteuil.", "color": "#c2703d" },
-        { "id": "B", "name": "Berthe", "clue": "Elle était dans la cuisine.", "color": "#4f8a6b" },
-        { "id": "C", "name": "Camille", "clue": "Elle était à côté d'une plante.", "color": "#5b7fb0" },
-        { "id": "D", "name": "Dorian", "clue": "Il était devant une fenêtre.", "color": "#8a5a9a" }
+        {
+          "id": "A",
+          "name": "Anatole",
+          "clue": "Il était assis dans un fauteuil.",
+          "color": "#c2703d",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Berthe",
+          "clue": "Elle était dans la cuisine.",
+          "color": "#4f8a6b",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Camille",
+          "clue": "Elle était à côté d'une plante.",
+          "color": "#5b7fb0",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Dorian",
+          "clue": "Il était devant une fenêtre.",
+          "color": "#8a5a9a",
+          "tags": [
+            "homme"
+          ]
+        }
       ],
-      "victim": { "id": "V", "name": "Victor", "clue": "La victime. Il était dans la dernière case restante.", "color": "#c95b4f" },
-      "solution": { "D": [0, 3], "B": [1, 1], "V": [2, 4], "C": [3, 0], "A": [4, 2] }
+      "victim": {
+        "id": "V",
+        "name": "Victor",
+        "clue": "La victime. Il était dans la dernière case restante.",
+        "color": "#c95b4f",
+        "tags": [
+          "homme"
+        ]
+      },
+      "solution": {
+        "D": [
+          0,
+          3
+        ],
+        "B": [
+          1,
+          1
+        ],
+        "V": [
+          2,
+          4
+        ],
+        "C": [
+          3,
+          0
+        ],
+        "A": [
+          4,
+          2
+        ]
+      }
     }
   ]
 }

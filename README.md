@@ -48,12 +48,21 @@ le versionner (choisir le fichier, ou coller son contenu) ; il reste dans le nav
 }
 ```
 
+- `layout` : « . » marque une case hors du plan, pour les grilles non rectangulaires (puzzles 41, 42…).
+- Personnes : `tags` optionnels (`femme`, `homme`, `lunettes`…) pour le portrait ; `photo` pour une image.
+- `rules` : indices généraux affichés sous les cartes (« Il n'y avait pas de pièce vide »).
+- Objets : `color` optionnelle (tapis, tables…).
 - Sols : `planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`.
 - Objets occupables : `armchair`, `rug`, `bed`. Inoccupables : `table`, `tv`, `plant`, `shelf`, `box`,
   `register`, `counter`.
 - `label` (optionnel) : case sous laquelle poser l'étiquette de la pièce.
 
 Vérifier un fichier : `node scripts/validate.ts mon-fichier.json` (Node 22.18+).
+
+## Assets et thèmes
+
+- Dessins intégrés (objets, portraits) : `src/assets.ts` ; sols et formes multi-cases : `src/render.ts`.
+- Thèmes remplaçables par simples fichiers : `public/themes/` (voir [son README](public/themes/README.md)).
 
 ## Développement
 

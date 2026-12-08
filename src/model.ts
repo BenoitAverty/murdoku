@@ -53,6 +53,8 @@ export interface PuzzleObject {
   type: ObjectType;
   /** Cases couvertes. Pour un lit, la première case est la tête. */
   cells: Cell[];
+  /** Couleur principale (tapis, table…), sinon celle du thème. */
+  color?: string;
 }
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
@@ -70,6 +72,10 @@ export interface Person {
   clue: string;
   /** Couleur de fond du portrait. */
   color?: string;
+  /** Caractéristiques utiles aux indices et au portrait : « femme », « homme », « lunettes », « barbe »… */
+  tags?: string[];
+  /** Image de portrait (URL relative au site) qui remplace le portrait dessiné. */
+  photo?: string;
 }
 
 export interface Puzzle {
@@ -77,16 +83,24 @@ export interface Puzzle {
   number?: number;
   title: string;
   intro?: string;
-  /** Une chaîne par ligne, un caractère par case = clé de la pièce dans `rooms`. */
+  /**
+   * Une chaîne par ligne, un caractère par case = clé de la pièce dans `rooms`.
+   * « . » marque une case hors du plan (grilles non rectangulaires). Toutes les lignes ont la même longueur.
+   */
   layout: string[];
   rooms: Record<string, Room>;
   objects: PuzzleObject[];
   windows: WindowDef[];
   suspects: Person[];
   victim: Person;
+  /** Indices généraux, hors cartes suspects (« Il n'y avait pas de pièce vide »). */
+  rules?: string[];
   /** Position de chaque personne (suspects et victime), par id. Optionnel. */
   solution?: Record<string, Cell>;
 }
+
+/** Case hors du plan dans `layout`. */
+export const VOID = '.';
 
 export interface PuzzleFile {
   format: 'murdoku/1';

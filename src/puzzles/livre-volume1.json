@@ -85,26 +85,38 @@
           "id": "A",
           "name": "Austin",
           "clue": "Il était à côté d'une table.",
-          "color": "#c8553d"
+          "color": "#c8553d",
+          "tags": [
+            "homme"
+          ]
         },
         {
           "id": "B",
           "name": "Brycen",
           "clue": "Il était sur un lit.",
-          "color": "#4f7c5a"
+          "color": "#4f7c5a",
+          "tags": [
+            "homme"
+          ]
         },
         {
           "id": "C",
           "name": "Charlene",
           "clue": "Elle était devant une fenêtre.",
-          "color": "#6fa8c9"
+          "color": "#6fa8c9",
+          "tags": [
+            "femme"
+          ]
         }
       ],
       "victim": {
         "id": "V",
         "name": "Vinny",
         "clue": "La victime. Il était dans la dernière case restante.",
-        "color": "#d9534f"
+        "color": "#d9534f",
+        "tags": [
+          "homme"
+        ]
       },
       "solution": {
         "V": [
@@ -258,38 +270,56 @@
           "id": "A",
           "name": "Axel",
           "clue": "Il était devant une fenêtre.",
-          "color": "#b5533c"
+          "color": "#b5533c",
+          "tags": [
+            "homme"
+          ]
         },
         {
           "id": "B",
           "name": "Bella",
           "clue": "Elle était dans l'entrée.",
-          "color": "#3f8a4f"
+          "color": "#3f8a4f",
+          "tags": [
+            "femme"
+          ]
         },
         {
           "id": "C",
           "name": "Cora",
           "clue": "Elle était sur le tapis.",
-          "color": "#5fb3b3"
+          "color": "#5fb3b3",
+          "tags": [
+            "femme"
+          ]
         },
         {
           "id": "D",
           "name": "Douglas",
           "clue": "Il était sur le lit.",
-          "color": "#5c6fa8"
+          "color": "#5c6fa8",
+          "tags": [
+            "homme"
+          ]
         },
         {
           "id": "E",
           "name": "Ella",
           "clue": "Elle était à côté d'une plante.",
-          "color": "#7a4f9a"
+          "color": "#7a4f9a",
+          "tags": [
+            "femme"
+          ]
         }
       ],
       "victim": {
         "id": "V",
         "name": "Vincent",
         "clue": "La victime. Il était dans la dernière case restante.",
-        "color": "#d0694f"
+        "color": "#d0694f",
+        "tags": [
+          "homme"
+        ]
       },
       "solution": {
         "A": [
@@ -315,6 +345,280 @@
         "E": [
           5,
           5
+        ]
+      }
+    },
+    {
+      "id": "v1-06",
+      "number": 6,
+      "title": "La librairie du coin",
+      "intro": "Personne n'aime voir un dos cassé.",
+      "layout": [
+        "PPPRRR",
+        "PPPRRR",
+        "DDDDRR",
+        "DDDDCC",
+        "VVVVCC",
+        "VVVVCC"
+      ],
+      "rooms": {
+        "P": {
+          "name": "Romans policiers",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e3eee6"
+          }
+        },
+        "R": {
+          "name": "Romans d'amour",
+          "floor": {
+            "pattern": "planks",
+            "color": "#ece4ec"
+          }
+        },
+        "D": {
+          "name": "Documentaires",
+          "floor": {
+            "pattern": "planks",
+            "color": "#f3edcf"
+          }
+        },
+        "C": {
+          "name": "Caisse",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e2dbea"
+          }
+        },
+        "V": {
+          "name": "Meilleures ventes",
+          "floor": {
+            "pattern": "diamonds",
+            "color": "#f6e8d3"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "register",
+          "cells": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      "windows": [],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Aria",
+          "clue": "Elle était dans la salle des meilleures ventes.",
+          "color": "#b9a3cf",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Bruce",
+          "clue": "Il était à côté de la table.",
+          "color": "#e0c95a",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Calvin",
+          "clue": "Il n'était pas à côté d'une étagère.",
+          "color": "#9b86b8",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Don",
+          "clue": "Il était au sud d'Aria.",
+          "color": "#e3c76a",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Everly",
+          "clue": "Elle était dans la salle des romans d'amour.",
+          "color": "#a8927a",
+          "tags": [
+            "femme",
+            "lunettes"
+          ]
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vicky",
+        "clue": "La victime. Elle était dans la dernière case restante, seule avec le meurtrier.",
+        "color": "#d0703f",
+        "tags": [
+          "femme"
+        ]
+      },
+      "solution": {
+        "E": [
+          0,
+          5
+        ],
+        "B": [
+          1,
+          2
+        ],
+        "C": [
+          2,
+          1
+        ],
+        "V": [
+          3,
+          3
+        ],
+        "A": [
+          4,
+          0
+        ],
+        "D": [
+          5,
+          4
         ]
       }
     },
@@ -513,38 +817,56 @@
           "id": "A",
           "name": "Abigail",
           "clue": "Elle était à côté d'une plante. Elle n'était pas assise dans un fauteuil.",
-          "color": "#6b4f8a"
+          "color": "#6b4f8a",
+          "tags": [
+            "femme"
+          ]
         },
         {
           "id": "B",
           "name": "Barbara",
           "clue": "Elle était à côté de la caisse enregistreuse.",
-          "color": "#5a4a7a"
+          "color": "#5a4a7a",
+          "tags": [
+            "femme"
+          ]
         },
         {
           "id": "C",
           "name": "Chloe",
           "clue": "Elle était dans la deuxième colonne.",
-          "color": "#a07aa8"
+          "color": "#a07aa8",
+          "tags": [
+            "femme"
+          ]
         },
         {
           "id": "D",
           "name": "Dwayne",
           "clue": "Il était au nord de Chloe. Il était dans la salle principale.",
-          "color": "#5d5a8f"
+          "color": "#5d5a8f",
+          "tags": [
+            "homme"
+          ]
         },
         {
           "id": "E",
           "name": "Everett",
           "clue": "Il était assis sur un fauteuil. Il n'était pas à côté d'une table.",
-          "color": "#6a5a9a"
+          "color": "#6a5a9a",
+          "tags": [
+            "homme"
+          ]
         }
       ],
       "victim": {
         "id": "V",
         "name": "Vander",
         "clue": "La victime. Il était dans la dernière case restante, seul avec le meurtrier.",
-        "color": "#c0634a"
+        "color": "#c0634a",
+        "tags": [
+          "homme"
+        ]
       },
       "solution": {
         "B": [
@@ -570,6 +892,1429 @@
         "A": [
           5,
           3
+        ]
+      }
+    },
+    {
+      "id": "v1-29",
+      "number": 29,
+      "title": "Le supermarché",
+      "intro": "Elle ne se doutait pas qu'elle arrivait à sa date d'expiration.",
+      "layout": [
+        "SSVVGGBBB",
+        "SSVVGGBBB",
+        "SSVVGGBBB",
+        "SSVVGGBBB",
+        "SSVVGGFFF",
+        "SSVVGGFFF",
+        "CCCCCCFFF",
+        "CCCCCCFFF",
+        "CCCCCCFFF"
+      ],
+      "rooms": {
+        "S": {
+          "name": "Surgelés",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#dbe9f0"
+          }
+        },
+        "V": {
+          "name": "Viande",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#f6e6e2"
+          }
+        },
+        "G": {
+          "name": "Goûters",
+          "floor": {
+            "pattern": "checker",
+            "color": "#f6d5c2"
+          }
+        },
+        "B": {
+          "name": "Boulangerie",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#f1f1ee"
+          }
+        },
+        "F": {
+          "name": "Fruits & légumes",
+          "floor": {
+            "pattern": "tiles",
+            "color": "#e1edd8"
+          }
+        },
+        "C": {
+          "name": "Caisses",
+          "floor": {
+            "pattern": "checker",
+            "color": "#f7dcc6"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "color": "#bfe3e0"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              8,
+              5
+            ]
+          ]
+        }
+      ],
+      "windows": [],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Ayla",
+          "clue": "C'était la seule personne sur un tapis.",
+          "color": "#7fc1b5",
+          "tags": [
+            "femme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Beckie",
+          "clue": "Elle était dans un coin de sa pièce.",
+          "color": "#e07a3a",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Colby",
+          "clue": "Il y avait quelqu'un d'autre dans sa pièce qui n'était pas à côté d'une table, ni d'une étagère.",
+          "color": "#86b7d6",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Dominic",
+          "clue": "Il était dans la cinquième ligne.",
+          "color": "#e8915a",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Emil",
+          "clue": "Il était dans le rayon viande.",
+          "color": "#8fd0d6",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "Fatima",
+          "clue": "Elle était assise dans un fauteuil.",
+          "color": "#c9a03a",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "G",
+          "name": "Granger",
+          "clue": "Il y avait un autre homme et une femme dans sa pièce.",
+          "color": "#a8c48a",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "H",
+          "name": "Henry",
+          "clue": "Il était dans le rayon des goûters ou à la boulangerie.",
+          "color": "#d9b85a",
+          "tags": [
+            "homme"
+          ]
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Val",
+        "clue": "La victime. Elle était seule avec le meurtrier.",
+        "color": "#c9562f",
+        "tags": [
+          "femme"
+        ]
+      },
+      "rules": [
+        "Il n'y avait pas de pièce vide."
+      ],
+      "solution": {
+        "B": [
+          0,
+          6
+        ],
+        "E": [
+          1,
+          3
+        ],
+        "V": [
+          2,
+          7
+        ],
+        "H": [
+          3,
+          4
+        ],
+        "D": [
+          4,
+          8
+        ],
+        "A": [
+          5,
+          1
+        ],
+        "G": [
+          6,
+          5
+        ],
+        "C": [
+          7,
+          2
+        ],
+        "F": [
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "id": "v1-41",
+      "number": 41,
+      "title": "Le lotus noir",
+      "intro": "Je ne recommande pas ces villas de luxe… un meurtre y est commis presque chaque année.",
+      "layout": [
+        "....AAAA.",
+        "MMMMAAAA.",
+        "MMMMSSSS.",
+        "MMMMSSSS.",
+        "MMMMSSSS.",
+        ".KKPPPBBB",
+        ".KKPPPBBB",
+        ".KKPPPBBB",
+        ".KKPPP..."
+      ],
+      "rooms": {
+        "A": {
+          "name": "Chambre d'amis",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e8eaec"
+          }
+        },
+        "M": {
+          "name": "Salle à manger",
+          "floor": {
+            "pattern": "checker",
+            "color": "#e9ecec"
+          }
+        },
+        "S": {
+          "name": "Salon",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e4e8e6"
+          }
+        },
+        "K": {
+          "name": "Cuisine",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e9eaec"
+          }
+        },
+        "P": {
+          "name": "Chambre principale",
+          "floor": {
+            "pattern": "planks",
+            "color": "#e6e8ea"
+          }
+        },
+        "B": {
+          "name": "Salle de bains",
+          "floor": {
+            "pattern": "diamonds",
+            "color": "#e8ebea"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "tv",
+          "cells": [
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              5,
+              2
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              6,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              7,
+              2
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              6,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "tv",
+          "cells": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              5,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "windows": [],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Amir",
+          "clue": "Il était seul.",
+          "color": "#3a3a3a",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Bristol",
+          "clue": "C'était la seule personne assise dans un fauteuil.",
+          "color": "#9a9a9a",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Carla",
+          "clue": "Elle était dans la chambre principale ou la chambre d'amis.",
+          "color": "#5c6458",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Danielle",
+          "clue": "Elle était à côté d'un lit.",
+          "color": "#7d8aa8",
+          "tags": [
+            "femme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Ella",
+          "clue": "Il y avait une autre femme à côté d'une table dans sa pièce.",
+          "color": "#8a7f8c",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "Felipe",
+          "clue": "Il n'était pas sur un tapis.",
+          "color": "#8f8f8f",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "G",
+          "name": "Grey",
+          "clue": "Une personne avec des lunettes était dans le coin de sa pièce.",
+          "color": "#4a4a4a",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "H",
+          "name": "Huda",
+          "clue": "Elle n'était pas à côté d'un fauteuil, d'une plante, d'un lit ou d'une table.",
+          "color": "#8fa6b8",
+          "tags": [
+            "femme"
+          ]
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vasiliy",
+        "clue": "La victime. Il était seul avec le meurtrier.",
+        "color": "#6e5a5a",
+        "tags": [
+          "homme"
+        ]
+      },
+      "solution": {
+        "G": [
+          0,
+          7
+        ],
+        "D": [
+          1,
+          4
+        ],
+        "F": [
+          2,
+          0
+        ],
+        "B": [
+          3,
+          6
+        ],
+        "V": [
+          4,
+          2
+        ],
+        "A": [
+          5,
+          8
+        ],
+        "E": [
+          6,
+          5
+        ],
+        "C": [
+          7,
+          3
+        ],
+        "H": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "id": "v1-42",
+      "number": 42,
+      "title": "Train de nuit",
+      "intro": "La situation a fini par dérailler.",
+      "layout": [
+        ".AAABBBBB.",
+        "AAAABBBBBB",
+        "LLLLLLLLLL",
+        "LLLLLLLLLL",
+        "CCCCCCCDDD",
+        ".CCCCCCDD."
+      ],
+      "rooms": {
+        "A": {
+          "name": "Chambre A",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#c9d4c4"
+          }
+        },
+        "B": {
+          "name": "Chambre B",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#c9d4c4"
+          }
+        },
+        "L": {
+          "name": "Couloir",
+          "floor": {
+            "pattern": "planks",
+            "color": "#ebe8da"
+          }
+        },
+        "C": {
+          "name": "Chambre C",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#c9d4c4"
+          }
+        },
+        "D": {
+          "name": "Chambre D",
+          "floor": {
+            "pattern": "bigtiles",
+            "color": "#c9d4c4"
+          }
+        }
+      },
+      "objects": [
+        {
+          "type": "bed",
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              1
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "rug",
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "color": "#f6e9ea"
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              4,
+              8
+            ]
+          ],
+          "color": "#8f968c"
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ]
+          ]
+        }
+      ],
+      "windows": [],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Anastasia",
+          "clue": "Elle était dans la chambre A ou la chambre D.",
+          "color": "#8a7a60",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Boris",
+          "clue": "Il était à côté d'une plante et à l'ouest d'Evan.",
+          "color": "#8fb5a8",
+          "tags": [
+            "homme",
+            "lunettes"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Claire",
+          "clue": "Elle était à côté d'un lit, au nord ou au sud de celui-ci.",
+          "color": "#4f5a4a",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "David",
+          "clue": "C'était la seule personne dans un fauteuil.",
+          "color": "#8a92a8",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Evan",
+          "clue": "C'était la seule personne sur un tapis.",
+          "color": "#6a6a6a",
+          "tags": [
+            "homme"
+          ]
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vivica",
+        "clue": "La victime. Elle était seule avec le meurtrier.",
+        "color": "#5a4a42",
+        "tags": [
+          "femme",
+          "lunettes"
+        ]
+      },
+      "rules": [
+        "Une seule personne était sur un lit."
+      ],
+      "solution": {
+        "A": [
+          0,
+          3
+        ],
+        "D": [
+          1,
+          7
+        ],
+        "E": [
+          2,
+          8
+        ],
+        "V": [
+          3,
+          1
+        ],
+        "C": [
+          4,
+          6
+        ],
+        "B": [
+          5,
+          5
         ]
       }
     }

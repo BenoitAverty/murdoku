@@ -1,0 +1,12 @@
+{
+  "name": "Classique",
+  "objects": {
+    "armchair": "armchair.svg",
+    "tv": "tv.svg",
+    "plant": "plant.svg",
+    "shelf": "shelf.svg",
+    "box": "box.svg",
+    "register": "register.svg"
+  },
+  "floors": {}
+}

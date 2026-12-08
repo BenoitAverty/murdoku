@@ -1,4 +1,4 @@
-import { OCCUPIABLE, type Cell, type Puzzle, type PuzzleFile } from './model.ts';
+import { OCCUPIABLE, VOID, type Cell, type Puzzle, type PuzzleFile } from './model.ts';
 
 const key = ([r, c]: Cell) => `${r},${c}`;
 
@@ -6,15 +6,17 @@ const key = ([r, c]: Cell) => `${r},${c}`;
 export function validatePuzzle(p: Puzzle): string[] {
   const errors: string[] = [];
   const err = (m: string) => errors.push(`${p.id} : ${m}`);
-  const n = p.layout.length;
+  const rows = p.layout.length;
+  const cols = [...(p.layout[0] ?? '')].length;
+  const n = Math.min(rows, cols);
 
   if (n < 3) err('grille trop petite');
   p.layout.forEach((row, r) => {
-    if ([...row].length !== n) err(`ligne ${r} : ${[...row].length} cases au lieu de ${n}`);
-    for (const ch of row) if (!p.rooms[ch]) err(`ligne ${r} : pièce « ${ch} » inconnue`);
+    if ([...row].length !== cols) err(`ligne ${r} : ${[...row].length} cases au lieu de ${cols}`);
+    for (const ch of row) if (ch !== VOID && !p.rooms[ch]) err(`ligne ${r} : pièce « ${ch} » inconnue`);
   });
-  const inGrid = ([r, c]: Cell) => r >= 0 && c >= 0 && r < n && c < n;
   const roomAt = ([r, c]: Cell) => [...p.layout[r]][c];
+  const inGrid = ([r, c]: Cell) => r >= 0 && c >= 0 && r < rows && c < cols && roomAt([r, c]) !== VOID;
 
   // Chaque pièce doit être d'un seul tenant.
   for (const k of Object.keys(p.rooms)) {
@@ -57,7 +59,7 @@ export function validatePuzzle(p: Puzzle): string[] {
 
   // Personnes.
   const people = [...p.suspects, p.victim];
-  if (people.length !== n) err(`${people.length} personnes pour une grille de ${n}`);
+  if (people.length !== n) err(`${people.length} personnes pour une grille de ${rows}×${cols} (attendu ${n})`);
   const ids = people.map((x) => x.id);
   if (new Set(ids).size !== ids.length) err('initiales en double');
 
@@ -69,6 +71,7 @@ export function validatePuzzle(p: Puzzle): string[] {
       if (new Set(pos.map((x) => x[0])).size !== n) err('solution : deux personnes sur une même ligne');
       if (new Set(pos.map((x) => x[1])).size !== n) err('solution : deux personnes sur une même colonne');
       pos.forEach((cell, i) => {
+        if (!inGrid(cell)) err(`solution : ${ids[i]} hors du plan`);
         const t = objAt.get(key(cell));
         if (t && !OCCUPIABLE[t as keyof typeof OCCUPIABLE]) err(`solution : ${ids[i]} sur un objet inoccupable (${t})`);
       });

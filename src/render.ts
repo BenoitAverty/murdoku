@@ -1,11 +1,12 @@
-import type { Cell, FloorPattern, Puzzle, PuzzleObject, Side } from './model.ts';
+import { ICONS, INK, SHAPE_COLORS } from './assets.ts';
+import { VOID, type Cell, type FloorPattern, type Puzzle, type PuzzleObject, type Side } from './model.ts';
+import { currentTheme } from './theme.ts';
 import type { Marks } from './marks.ts';
 
 /** Taille d'une case et marge autour de la grille, en unités SVG. */
 export const S = 100;
 const PAD = 24;
 const WALL = 9;
-const INK = '#2b2530';
 
 /** Éclaircit (amt > 0) ou assombrit (amt < 0) une couleur #rrggbb. */
 export function shade(hex: string, amt: number): string {
@@ -20,6 +21,12 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // ---------- Sols ----------
 
 function floorPattern(id: string, pattern: FloorPattern, color: string): string {
+  const theme = currentTheme();
+  const tex = theme.floors[pattern];
+  if (tex) {
+    return `<pattern id="${id}" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><rect width="${S}" height="${S}" fill="${color}"/>
+      <image href="${theme.base}${tex}" width="${S}" height="${S}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/></pattern>`;
+  }
   const dark = shade(color, -0.1);
   const line = shade(color, -0.16);
   const light = shade(color, 0.35);
@@ -98,59 +105,42 @@ function legs(cells: Cell[], color: string): string {
   return `<rect x="${xl}" y="${y - 2}" width="8" height="10" fill="${color}"/><rect x="${xr}" y="${y - 2}" width="8" height="10" fill="${color}"/>`;
 }
 
-function icon(type: string, x: number, y: number): string {
-  const t = `transform="translate(${x} ${y})"`;
-  switch (type) {
-    case 'armchair':
-      return `<g ${t} stroke="#7c829a" stroke-width="3" stroke-linejoin="round">
-        <rect x="16" y="78" width="68" height="10" rx="5" fill="#b9bfd2" stroke="none"/>
-        <path d="M26 30Q26 14 50 14Q74 14 74 30V44H26Z" fill="#e7eaf3"/>
-        <rect x="18" y="40" width="16" height="42" rx="7" fill="#e7eaf3"/>
-        <rect x="66" y="40" width="16" height="42" rx="7" fill="#e7eaf3"/>
-        <rect x="32" y="44" width="36" height="34" rx="4" fill="#f4f6fb"/></g>`;
-    case 'rug':
-      return `<g ${t}><rect x="14" y="14" width="72" height="72" fill="#f1dfae" stroke="#6b6352" stroke-width="3"/>
-        <rect x="22" y="22" width="56" height="56" fill="none" stroke="#b79b5a" stroke-width="3"/></g>`;
-    case 'tv':
-      return `<g ${t} stroke="${INK}" stroke-width="3" stroke-linejoin="round">
-        <rect x="14" y="62" width="72" height="22" rx="3" fill="#7a7f96"/>
-        <rect x="18" y="20" width="64" height="44" rx="4" fill="#d8dcef"/>
-        <rect x="26" y="27" width="48" height="30" rx="2" fill="#f7f8ff"/>
-        <path d="M47 50V36L57 33V47" fill="none" stroke-width="3"/>
-        <circle cx="44" cy="50" r="3.5" fill="${INK}"/><circle cx="54" cy="47" r="3.5" fill="${INK}"/></g>`;
-    case 'plant':
-      return `<g ${t} stroke="#2e4a2a" stroke-width="2.5" stroke-linejoin="round">
-        <ellipse cx="50" cy="80" rx="24" ry="8" fill="#5d6d86" stroke="none" opacity=".35"/>
-        ${[-70, -45, -20, 0, 20, 45, 70]
-          .map((a) => `<ellipse cx="50" cy="${a === 0 ? 34 : 38}" rx="6.5" ry="${a === 0 ? 26 : 22}" fill="#7cb25a" transform="rotate(${a} 50 62)"/>`)
-          .join('')}
-        <path d="M32 60H68L64 84H36Z" fill="#9fb3d1" stroke="#3b4a66"/></g>`;
-    case 'shelf':
-      return `<g ${t} stroke="${INK}" stroke-width="3">
-        <rect x="14" y="14" width="72" height="72" fill="#8a5a3c"/>
-        <path d="M14 38H86M14 62H86" />
-        ${[20, 28, 34, 44, 52, 60, 70].map((bx, i) => `<rect x="${bx}" y="${i % 2 ? 20 : 44}" width="6" height="16" fill="#e8d6b0" stroke-width="1.5"/>`).join('')}</g>`;
-    case 'box':
-      return `<g ${t} stroke="#6b5338" stroke-width="3"><rect x="16" y="16" width="68" height="68" fill="#d8b98a"/><path d="M50 16V84M16 50H38" fill="none"/></g>`;
-    case 'register':
-      return `<g ${t} stroke="${INK}" stroke-width="3" stroke-linejoin="round">
-        <rect x="12" y="52" width="76" height="40" fill="#4c4258"/>
-        <rect x="18" y="24" width="64" height="32" rx="3" fill="#e9e4ee"/>
-        <rect x="24" y="30" width="26" height="20" fill="#fff" stroke-width="2"/>
-        <path d="M24 37H50M24 43H50M33 30V50M41 30V50" stroke-width="1.5"/>
-        <rect x="56" y="30" width="20" height="20" fill="#fff" stroke-width="2"/></g>`;
-    default:
-      return '';
-  }
-}
-
 function drawObject(o: PuzzleObject): string {
   const b = bbox(o.cells);
+  const theme = currentTheme();
+  const img = theme.objects[o.type];
+  const colors = { ...SHAPE_COLORS[o.type], ...(o.color ? { fill: o.color } : {}) };
+  const rectangular = b.rows * b.cols === o.cells.length;
+
+  // Image fournie par le thème : étirée sur la boîte de l'objet (ou case par case s'il n'est pas rectangulaire).
+  if (img) {
+    const href = `${theme.base}${img}`;
+    const boxes = rectangular ? [[b.r0, b.c0, b.rows, b.cols]] : o.cells.map(([r, c]) => [r, c, 1, 1]);
+    // Un lit est dessiné à la verticale, tête en haut : on le tourne selon son orientation.
+    const rot = o.type === 'bed' ? bedRotation(o) : 0;
+    return `<g class="obj obj-${o.type}">${boxes
+      .map(([r, c, h, w]) => {
+        const x = c * S, y = r * S, W = w * S, H = h * S;
+        if (rot % 180 === 0) {
+          return `<image href="${href}" x="${x}" y="${y}" width="${W}" height="${H}" preserveAspectRatio="none" transform="rotate(${rot} ${x + W / 2} ${y + H / 2})"/>`;
+        }
+        // Rotation de 90° : on dessine dans une boîte transposée, centrée au même endroit.
+        return `<image href="${href}" x="${x + (W - H) / 2}" y="${y + (H - W) / 2}" width="${H}" height="${W}" preserveAspectRatio="none" transform="rotate(${rot} ${x + W / 2} ${y + H / 2})"/>`;
+      })
+      .join('')}</g>`;
+  }
+
   switch (o.type) {
     case 'table':
-      return `<g class="obj obj-table">${mergedShape(o.cells, '#e3d3b4', '#5e4b3a', 10)}${legs(o.cells, '#5e4b3a')}</g>`;
+      return `<g class="obj obj-table">${mergedShape(o.cells, colors.fill!, colors.stroke!, 10)}${legs(o.cells, colors.stroke!)}</g>`;
     case 'counter':
-      return `<g class="obj obj-counter">${mergedShape(o.cells, '#c4b2c9', '#3c3043', 6)}</g>`;
+      return `<g class="obj obj-counter">${mergedShape(o.cells, colors.fill!, colors.stroke!, 6)}</g>`;
+    case 'rug': {
+      const x = b.c0 * S + 12, y = b.r0 * S + 12, w = b.cols * S - 24, h = b.rows * S - 24;
+      if (!rectangular) return `<g class="obj obj-rug">${mergedShape(o.cells, colors.fill!, colors.stroke!, 12)}</g>`;
+      return `<g class="obj obj-rug"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="3"/>
+        <rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" fill="none" stroke="${shade(colors.fill!, -0.3)}" stroke-width="3"/></g>`;
+    }
     case 'bed': {
       const vertical = b.rows >= b.cols;
       const x = b.c0 * S + 10, y = b.r0 * S + 8;
@@ -164,14 +154,24 @@ function drawObject(o: PuzzleObject): string {
       const blanket = vertical
         ? { x, y: headFirst ? y + 46 : y, w, h: h - 46 }
         : { x: headFirst ? x + 46 : x, y, w: w - 46, h };
-      return `<g class="obj obj-bed" stroke="#6e6a5c" stroke-width="3">
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fbf8ee"/>
+      return `<g class="obj obj-bed" stroke="${colors.stroke}" stroke-width="3">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${colors.fill}"/>
         <rect x="${pil.x}" y="${pil.y}" width="${pil.w}" height="${pil.h}" rx="6" fill="#fffdf6"/>
-        <rect x="${blanket.x}" y="${blanket.y}" width="${blanket.w}" height="${blanket.h}" rx="6" fill="#d9d1e8"/></g>`;
+        <rect x="${blanket.x}" y="${blanket.y}" width="${blanket.w}" height="${blanket.h}" rx="6" fill="${colors.accent}"/></g>`;
     }
-    default:
-      return `<g class="obj obj-${o.type}">${o.cells.map(([r, c]) => icon(o.type, c * S, r * S)).join('')}</g>`;
+    default: {
+      const icon = ICONS[o.type] ?? '';
+      return `<g class="obj obj-${o.type}">${o.cells.map(([r, c]) => `<g transform="translate(${c * S} ${r * S})">${icon}</g>`).join('')}</g>`;
+    }
   }
+}
+
+/** Angle pour orienter une image de lit dessinée verticale, tête en haut. */
+function bedRotation(o: PuzzleObject): number {
+  const b = bbox(o.cells);
+  const [hr, hc] = o.cells[0];
+  if (b.rows >= b.cols) return hr === b.r0 ? 0 : 180;
+  return hc === b.c0 ? -90 : 90;
 }
 
 // ---------- Fenêtres, murs, étiquettes ----------
@@ -199,7 +199,7 @@ function labelPosition(p: Puzzle, roomKey: string): { x: number; y: number } {
 }
 
 function drawLabel(text: string, x: number, y: number): string {
-  const w = text.length * 13 + 30;
+  const w = text.length * 12.5 + 28;
   return `<g class="room-label"><rect x="${x - w / 2}" y="${y - 34}" width="${w}" height="28" rx="14" fill="#fff" stroke="${INK}" stroke-width="3"/>
     <text x="${x}" y="${y - 14}" text-anchor="middle">${esc(text.toUpperCase())}</text></g>`;
 }
@@ -208,28 +208,30 @@ function drawLabel(text: string, x: number, y: number): string {
 
 export function renderGrid(p: Puzzle): string {
   const rows = p.layout.map((row) => [...row]);
-  const n = rows.length;
-  const size = n * S;
-  const roomAt = (r: number, c: number) => rows[r][c];
+  const R = rows.length, C = rows[0].length;
+  const roomAt = (r: number, c: number) => (r >= 0 && c >= 0 && r < R && c < C ? rows[r][c] : VOID);
+  const isCell = (r: number, c: number) => roomAt(r, c) !== VOID;
 
   const defs = Object.entries(p.rooms)
     .map(([k, room]) => floorPattern(`floor-${p.id}-${k}`, room.floor.pattern, room.floor.color))
     .join('');
 
-  let floors = '', thin = '', hits = '';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
+  let floors = '', thin = '', hits = '', walls = '', border = '';
+  for (let r = 0; r < R; r++) {
+    for (let c = 0; c < C; c++) {
+      if (!isCell(r, c)) continue;
       floors += `<rect x="${c * S}" y="${r * S}" width="${S}" height="${S}" fill="url(#floor-${p.id}-${roomAt(r, c)})"/>`;
       hits += `<rect class="cell" data-r="${r}" data-c="${c}" x="${c * S}" y="${r * S}" width="${S}" height="${S}"/>`;
-    }
-  }
-  for (let i = 1; i < n; i++) thin += `M${i * S} 0V${size}M0 ${i * S}H${size}`;
-
-  let walls = '';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (c < n - 1 && roomAt(r, c) !== roomAt(r, c + 1)) walls += `M${(c + 1) * S} ${r * S}V${(r + 1) * S}`;
-      if (r < n - 1 && roomAt(r, c) !== roomAt(r + 1, c)) walls += `M${c * S} ${(r + 1) * S}H${(c + 1) * S}`;
+      // Côtés droit et bas : trait fin dans une pièce, mur entre deux pièces, bord extérieur vers le vide.
+      for (const [dr, dc] of [[0, 1], [1, 0]]) {
+        const seg = dc ? `M${(c + 1) * S} ${r * S}V${(r + 1) * S}` : `M${c * S} ${(r + 1) * S}H${(c + 1) * S}`;
+        if (!isCell(r + dr, c + dc)) border += seg;
+        else if (roomAt(r + dr, c + dc) !== roomAt(r, c)) walls += seg;
+        else thin += seg;
+      }
+      // Côtés gauche et haut vers le vide.
+      if (!isCell(r, c - 1)) border += `M${c * S} ${r * S}V${(r + 1) * S}`;
+      if (!isCell(r - 1, c)) border += `M${c * S} ${r * S}H${(c + 1) * S}`;
     }
   }
 
@@ -240,15 +242,15 @@ export function renderGrid(p: Puzzle): string {
     })
     .join('');
 
-  const total = size + 2 * PAD;
-  return `<svg class="grid" viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grille : ${esc(p.title)}">
+  const W = C * S + 2 * PAD, H = R * S + 2 * PAD;
+  return `<svg class="grid" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grille : ${esc(p.title)}" style="aspect-ratio:${W}/${H};--ar:${(W / H).toFixed(3)}">
   <defs>${defs}</defs>
   <g transform="translate(${PAD} ${PAD})">
     <g class="floors">${floors}</g>
-    <path class="thin" d="${thin}" stroke="${INK}" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+    <path class="thin" d="${thin}" stroke="${INK}" stroke-opacity=".4" stroke-width="1.5" fill="none"/>
     <g class="objects">${p.objects.map(drawObject).join('')}</g>
     <path class="walls" d="${walls}" stroke="${INK}" stroke-width="${WALL}" stroke-linecap="square" fill="none"/>
-    <rect class="border" x="0" y="0" width="${size}" height="${size}" stroke="${INK}" stroke-width="${WALL + 3}" fill="none"/>
+    <path class="border" d="${border}" stroke="${INK}" stroke-width="${WALL + 3}" stroke-linecap="square" fill="none"/>
     <g class="windows">${p.windows.map((w) => drawWindow(w.cell, w.side)).join('')}</g>
     <g class="labels">${labels}</g>
     <g class="marks"></g>

@@ -1,4 +1,5 @@
-import type { Puzzle } from './model.ts';
+import { portrait } from './assets.ts';
+import { VOID, type Person, type Puzzle } from './model.ts';
 import { applyValue, clearCells, SYMBOLS, type Marks, type Mode } from './marks.ts';
 import { clearProgress, loadProgress, saveProgress, type Progress } from './progress.ts';
 import { renderGrid, renderMarks, S } from './render.ts';
@@ -6,11 +7,20 @@ import { murderer } from './validate.ts';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+/** Mots-clés mis en gras dans les indices, comme dans le livre. */
+const KEYWORDS = /(?<!\p{L})(seule?s?|vide|coin|lignes?|colonnes?|au nord|au sud|à l'est|à l'ouest|à côté|devant|fenêtres?|fauteuils?|tapis|lits?|tables?|plantes?|étagères?|cartons?|TV|caisse enregistreuse|comptoirs?|homme|femme|lunettes|pas|victime|première|deuxième|troisième|quatrième|cinquième|sixième|septième|huitième|neuvième|dixième)(?!\p{L})/giu;
+
+function clueHtml(text: string): string {
+  return esc(text).replace(KEYWORDS, '<b>$&</b>');
+}
+
 const MODE_LABELS: Record<Mode, string> = { big: 'Gros', center: 'Centre', corner: 'Coin' };
 
 /** Monte l'écran de jeu d'un puzzle dans `root`. Renvoie une fonction de nettoyage. */
 export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
-  const n = p.layout.length;
+  const grid = p.layout.map((row) => [...row]);
+  const R = grid.length, C = grid[0].length;
+  const isCell = (r: number, c: number) => grid[r]?.[c] !== undefined && grid[r][c] !== VOID;
   const people = [...p.suspects, p.victim];
   let progress: Progress = loadProgress(p.id);
   let undo: Marks[] = [];
@@ -18,13 +28,13 @@ export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
   let mode: Mode = 'big';
   let multi = false; // sélection multiple au toucher
   let selection = new Set<string>();
-  let anchor: [number, number] = [0, 0];
+  let anchor: [number, number] = firstCell();
   let resetArmed = false;
 
   root.innerHTML = `
     <header class="top"><a href="#/" class="back" aria-label="Retour">←</a><h1>${p.number !== undefined ? `${p.number}. ` : ''}${esc(p.title)}</h1></header>
     <main class="puzzle">
-      <section class="board">
+      <section class="board" style="--ar:${(grid[0].length / grid.length).toFixed(3)}">
         ${renderGrid(p)}
         <div class="controls">
           <div class="row modes" role="radiogroup" aria-label="Type de saisie">
@@ -46,6 +56,7 @@ export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
       <section class="side">
         ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ''}
         <div class="cards">${people.map((x) => card(x, x === p.victim)).join('')}</div>
+        ${(p.rules ?? []).map((t) => `<p class="rule"><span class="loupe" aria-hidden="true"></span><span>${clueHtml(t)}</span></p>`).join('')}
         <p class="hint">Touchez une carte pour la griser quand l'indice est exploité.</p>
         <div class="verdict">
           <label>Le meurtrier est…
@@ -63,11 +74,17 @@ export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
   const $$ = <T extends Element>(sel: string) => [...root.querySelectorAll<T>(sel)];
 
-  function card(x: { id: string; name: string; clue: string; color?: string }, victim: boolean) {
-    return `<button class="card${victim ? ' victim' : ''}" data-card="${esc(x.id)}">
-      <span class="photo" style="--bg:${x.color ?? '#8a7f99'}"><span>${esc(x.id)}</span></span>
-      <span class="body"><span class="name">${esc(x.name)}</span><span class="clue">${esc(x.clue)}</span></span>
+  function card(x: Person, victim: boolean) {
+    const photo = x.photo ? `<img src="${esc(x.photo)}" alt="">` : portrait(x);
+    return `<button class="card${victim ? ' victim' : ''}" data-card="${esc(x.id)}" aria-label="${esc(x.name)} : ${esc(x.clue)}">
+      <span class="polaroid"><span class="photo">${photo}<span class="initial">${esc(x.id)}</span></span><span class="name">${esc(x.name)}</span></span>
+      <span class="clue">${clueHtml(x.clue)}</span>
     </button>`;
+  }
+
+  function firstCell(): [number, number] {
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (isCell(r, c)) return [r, c];
+    return [0, 0];
   }
 
   // ---------- Affichage ----------
@@ -120,7 +137,7 @@ export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
     if (!ctm) return null;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
     const r = Math.floor(pt.y / S), c = Math.floor(pt.x / S);
-    return r >= 0 && c >= 0 && r < n && c < n ? [r, c] : null;
+    return isCell(r, c) ? [r, c] : null;
   }
 
   let dragging = false;
@@ -223,7 +240,14 @@ export function mountPlay(root: HTMLElement, p: Puzzle): () => void {
     if (arrows[k]) {
       e.preventDefault();
       const [dr, dc] = arrows[k];
-      anchor = [(anchor[0] + dr + n) % n, (anchor[1] + dc + n) % n];
+      // Avance jusqu'à la prochaine case du plan (en sautant les trous), en bouclant.
+      let [r, c] = anchor;
+      for (let i = 0; i < R * C; i++) {
+        r = (r + dr + R) % R;
+        c = (c + dc + C) % C;
+        if (isCell(r, c)) break;
+      }
+      anchor = [r, c];
       const key = anchor.join(',');
       if (e.shiftKey) selection.add(key);
       else selection = new Set([key]);
