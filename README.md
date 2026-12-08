@@ -5,11 +5,21 @@ grille découpée en pièces (une par ligne, une par colonne) puis trouver le me
 
 Site 100 % statique (Vite + TypeScript, rendu SVG), déployé sur GitHub Pages.
 
+## Jouer
+
+- Toucher une case la sélectionne ; glisser sélectionne plusieurs cases (« Multi » pour ajouter case par case).
+- **Gros** : la lettre est sûre. **Centre** : suspects possibles sur la case. **Coin** : la case est une
+  position possible du suspect. Retaper une lettre l'efface ; « Effacer » retire la grande lettre, puis les petites.
+- Symboles : ✕ et ●. Annuler / refaire, progression sauvegardée dans le navigateur.
+- Clavier : flèches (Maj pour étendre), initiales, `x` pour la croix, Espace pour changer de mode,
+  Retour arrière pour effacer, Ctrl+Z / Ctrl+Y.
+- Toucher une carte suspect la grise ; « Le meurtrier est… » vérifie la réponse si le puzzle a une solution.
+
 ## Puzzles
 
 Le dépôt ne contient qu'un puzzle de démonstration original (`src/puzzles/demo.json`). Les puzzles des livres sont
 sous droits : ils ne sont **jamais** versionnés ici. On les garde dans un fichier JSON à part, que chacun charge dans
-l'appli (bouton « Charger un fichier de puzzles ») ; il reste dans le navigateur de l'appareil.
+l'appli (choisir le fichier, ou coller son contenu) ; il reste dans le navigateur de l'appareil.
 
 ### Format (`murdoku/1`)
 

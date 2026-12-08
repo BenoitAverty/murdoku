@@ -1,6 +1,7 @@
 import './style.css';
-import type { Person, Puzzle } from './model.ts';
-import { renderGrid } from './render.ts';
+import type { Puzzle } from './model.ts';
+import { mountPlay } from './play.ts';
+import { hasProgress, loadProgress } from './progress.ts';
 import { addFile, allPuzzles, demoFile, loadedFiles, removeFile } from './store.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -8,10 +9,11 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 function puzzleLink(p: Puzzle): string {
   const num = p.number !== undefined ? `<span class="num">${p.number}</span>` : '';
-  return `<li><a href="#/p/${encodeURIComponent(p.id)}">${num}${esc(p.title)}</a></li>`;
+  const state = loadProgress(p.id).solved ? '<span class="state ok">résolu</span>' : hasProgress(p.id) ? '<span class="state">en cours</span>' : '';
+  return `<li><a href="#/p/${encodeURIComponent(p.id)}">${num}<span class="t">${esc(p.title)}</span>${state}</a></li>`;
 }
 
-function renderHome(errors: string[] = []) {
+function renderHome(message: { errors?: string[]; ok?: string } = {}) {
   const files = loadedFiles();
   app.innerHTML = `
     <header class="top"><h1>Murdoku</h1></header>
@@ -29,19 +31,32 @@ function renderHome(errors: string[] = []) {
         )
         .join('')}
       <section class="load">
-        <label class="button">Charger un fichier de puzzles (.json)
+        <h2>Ajouter des puzzles</h2>
+        <label class="button">Choisir un fichier (.json)
           <input type="file" accept=".json,application/json" hidden>
         </label>
-        <p class="hint">Le fichier reste dans ce navigateur, il n'est envoyé nulle part.</p>
-        ${errors.length ? `<ul class="errors">${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+        <details>
+          <summary>… ou coller le contenu JSON</summary>
+          <textarea rows="8" spellcheck="false" placeholder='{ "format": "murdoku/1", "puzzles": [ … ] }'></textarea>
+          <button class="button" data-paste>Charger</button>
+        </details>
+        <p class="hint">Les puzzles restent dans ce navigateur, ils ne sont envoyés nulle part.</p>
+        ${message.ok ? `<p class="okmsg">${esc(message.ok)}</p>` : ''}
+        ${message.errors?.length ? `<ul class="errors">${message.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
       </section>
     </main>`;
 
+  const load = (name: string | undefined, text: string) => {
+    const res = addFile(name, text);
+    renderHome(res.errors.length ? { errors: res.errors } : { ok: `${res.count} puzzle(s) ajouté(s).` });
+  };
   app.querySelector<HTMLInputElement>('input[type=file]')!.addEventListener('change', async (e) => {
-    const input = e.target as HTMLInputElement;
-    const f = input.files?.[0];
-    if (!f) return;
-    renderHome(addFile(f.name, await f.text()));
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (f) load(f.name, await f.text());
+  });
+  app.querySelector('[data-paste]')!.addEventListener('click', () => {
+    const text = app.querySelector<HTMLTextAreaElement>('textarea')!.value.trim();
+    if (text) load(undefined, text);
   });
   app.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -51,32 +66,13 @@ function renderHome(errors: string[] = []) {
   );
 }
 
-function card(person: Person, victim = false): string {
-  return `<figure class="card${victim ? ' victim' : ''}">
-    <div class="photo" style="--bg:${person.color ?? '#8a7f99'}"><span>${esc(person.id)}</span></div>
-    <figcaption>
-      <div class="name">${esc(person.name)}</div>
-      <p class="clue">${esc(person.clue)}</p>
-    </figcaption>
-  </figure>`;
-}
-
-function renderPuzzle(p: Puzzle) {
-  app.innerHTML = `
-    <header class="top"><a href="#/" class="back" aria-label="Retour">←</a><h1>${p.number !== undefined ? `${p.number}. ` : ''}${esc(p.title)}</h1></header>
-    <main class="puzzle">
-      <section class="board">${renderGrid(p)}</section>
-      <section class="side">
-        ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ''}
-        <div class="cards">${p.suspects.map((s) => card(s)).join('')}${card(p.victim, true)}</div>
-      </section>
-    </main>`;
-}
-
+let cleanup: (() => void) | undefined;
 function route() {
+  cleanup?.();
+  cleanup = undefined;
   const m = location.hash.match(/^#\/p\/(.+)$/);
   const p = m && allPuzzles().find((x) => x.id === decodeURIComponent(m[1]));
-  if (p) renderPuzzle(p);
+  if (p) cleanup = mountPlay(app, p);
   else renderHome();
   window.scrollTo(0, 0);
 }

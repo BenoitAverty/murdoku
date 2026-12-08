@@ -1,4 +1,5 @@
 import type { Cell, FloorPattern, Puzzle, PuzzleObject, Side } from './model.ts';
+import type { Marks } from './marks.ts';
 
 /** Taille d'une case et marge autour de la grille, en unités SVG. */
 export const S = 100;
@@ -254,4 +255,44 @@ export function renderGrid(p: Puzzle): string {
     <g class="hits">${hits}</g>
   </g>
 </svg>`;
+}
+
+// ---------- Marques du joueur ----------
+
+const CORNER_SLOTS: [number, number][] = [
+  [16, 22], [84, 22], [16, 90], [84, 90], [50, 22], [50, 90], [16, 56], [84, 56],
+];
+
+const MARK_INK = '#1d4f9c';
+const text = (x: number, y: number, size: number, value: string, cls: string) =>
+  `<text class="${cls}" x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${esc(value)}</text>`;
+
+/** Contenu SVG du calque des marques (sélection comprise). */
+export function renderMarks(marks: Marks, selection: Set<string>): string {
+  let sel = '';
+  for (const k of selection) {
+    const [r, c] = k.split(',').map(Number);
+    sel += `<rect x="${c * S + 3}" y="${r * S + 3}" width="${S - 6}" height="${S - 6}" rx="6"/>`;
+  }
+  let out = '';
+  for (const [k, m] of Object.entries(marks)) {
+    const [r, c] = k.split(',').map(Number);
+    const x0 = c * S, y0 = r * S;
+    if (m.big) {
+      const symbol = m.big === '✕' || m.big === '●';
+      out += text(x0 + S / 2, y0 + S / 2 + (symbol ? 22 : 24), symbol ? 64 : 66, m.big, symbol ? 'mk-big mk-sym' : 'mk-big');
+      continue; // une certitude masque les petites marques
+    }
+    m.corner.slice(0, CORNER_SLOTS.length).forEach((v, i) => {
+      const [dx, dy] = CORNER_SLOTS[i];
+      out += text(x0 + dx, y0 + dy + 2, 23, v, 'mk-small');
+    });
+    if (m.center.length) {
+      const s = m.center.join('');
+      const size = s.length <= 3 ? 30 : s.length <= 5 ? 22 : 16;
+      out += text(x0 + S / 2, y0 + S / 2 + size * 0.35, size, s, 'mk-small');
+    }
+  }
+  return `<g class="selection" fill="#ffd54a" fill-opacity=".38" stroke="#e0a800" stroke-width="4">${sel}</g>
+    <g class="mk" fill="${MARK_INK}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${out}</g>`;
 }

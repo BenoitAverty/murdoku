@@ -22,18 +22,28 @@ function save(files: LoadedFile[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
 }
 
-/** Ajoute (ou remplace, à nom égal) un fichier de puzzles. Renvoie les erreurs éventuelles. */
-export function addFile(name: string, text: string): string[] {
+/**
+ * Ajoute (ou remplace, à nom égal) un fichier de puzzles. Sans nom (contenu collé), le titre du
+ * fichier sert de nom.
+ */
+export function addFile(name: string | undefined, text: string): { errors: string[]; count: number } {
   let file: PuzzleFile;
   try {
     file = JSON.parse(text) as PuzzleFile;
   } catch {
-    return ['Ce fichier n\'est pas du JSON valide.'];
+    return { errors: ['Ce n\'est pas du JSON valide.'], count: 0 };
   }
-  const errors = validateFile(file);
-  if (errors.length) return errors;
-  save([...loadedFiles().filter((f) => f.name !== name), { name, file }]);
-  return [];
+  if (!file || !Array.isArray(file.puzzles)) return { errors: ['Il manque la liste « puzzles ».'], count: 0 };
+  let errors: string[];
+  try {
+    errors = validateFile(file);
+  } catch (e) {
+    errors = [`Fichier mal formé : ${(e as Error).message}`];
+  }
+  if (errors.length) return { errors, count: 0 };
+  const key = name ?? file.title ?? 'Puzzles collés';
+  save([...loadedFiles().filter((f) => f.name !== key), { name: key, file }]);
+  return { errors: [], count: file.puzzles.length };
 }
 
 export function removeFile(name: string) {
