@@ -52,9 +52,9 @@ le versionner (choisir le fichier, ou coller son contenu) ; il reste dans le nav
 - Personnes : `tags` optionnels (`femme`, `homme`, `lunettes`…) pour le portrait ; `photo` pour une image.
 - `rules` : indices généraux affichés sous les cartes (« Il n'y avait pas de pièce vide »).
 - Objets : `color` optionnelle (tapis, tables…).
-- Sols : `planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`.
+- Sols : `planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`, `forest`.
 - Objets occupables : `armchair`, `rug`, `bed`. Inoccupables : `table`, `tv`, `plant`, `shelf`, `box`,
-  `register`, `counter`.
+  `register`, `counter`, `tree`.
 - `label` (optionnel) : case sous laquelle poser l'étiquette de la pièce.
 
 Vérifier un fichier : `node scripts/validate.ts mon-fichier.json` (Node 22.18+).

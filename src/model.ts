@@ -11,7 +11,8 @@ export type ObjectType =
   | 'shelf' // étagère
   | 'box' // carton
   | 'register' // caisse enregistreuse
-  | 'counter'; // comptoir
+  | 'counter' // comptoir
+  | 'tree'; // arbre
 
 /** Objets sur lesquels une personne peut se trouver (règles du livre, p. 7). */
 export const OCCUPIABLE: Record<ObjectType, boolean> = {
@@ -25,6 +26,7 @@ export const OCCUPIABLE: Record<ObjectType, boolean> = {
   box: false,
   register: false,
   counter: false,
+  tree: false,
 };
 
 export const OBJECT_LABELS: Record<ObjectType, string> = {
@@ -38,9 +40,10 @@ export const OBJECT_LABELS: Record<ObjectType, string> = {
   box: 'Carton',
   register: 'Caisse enregistreuse',
   counter: 'Comptoir',
+  tree: 'Arbre',
 };
 
-export type FloorPattern = 'planks' | 'tiles' | 'bigtiles' | 'checker' | 'diamonds' | 'bricks';
+export type FloorPattern = 'planks' | 'tiles' | 'bigtiles' | 'checker' | 'diamonds' | 'bricks' | 'forest';
 
 export interface Room {
   name: string;

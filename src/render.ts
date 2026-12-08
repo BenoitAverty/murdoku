@@ -52,6 +52,12 @@ function floorPattern(id: string, pattern: FloorPattern, color: string): string 
       return `${open}<rect width="50" height="50" fill="${dark}"/><rect x="50" y="50" width="50" height="50" fill="${dark}"/>${close}`;
     case 'diamonds':
       return `${open}<path d="M50 4L96 50L50 96L4 50Z" fill="${dark}"/>${close}`;
+    case 'forest': {
+      // Sol de forêt : petites brindilles éparses.
+      const twigs = [[14, 18, 20], [62, 12, -30], [36, 44, 60], [80, 48, 10], [18, 74, -50], [58, 80, 35], [88, 86, -15]];
+      const d = twigs.map(([x, y, a]) => `M${x} ${y}l${(6 * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(6 * Math.sin((a * Math.PI) / 180)).toFixed(1)}l4 -5`).join('');
+      return `${open}<path d="${d}" stroke="${shade(color, -0.35)}" stroke-width="2.5" stroke-linecap="round" fill="none"/>${close}`;
+    }
     case 'bricks': {
       let d = '';
       for (let i = 0; i < 5; i++) {

@@ -2317,6 +2317,512 @@
           5
         ]
       }
+    },
+    {
+      "id": "v1-49",
+      "number": 49,
+      "title": "Cabane dans les bois",
+      "intro": "C'est horrible… il n'y a pas de réseau là-bas.",
+      "layout": [
+        "WSSSSSAAW",
+        "WSSSSSAAW",
+        "WSSSSSAAW",
+        "WSSSSSAAW",
+        "WSSSSSAAW",
+        "WBBKKKPPW",
+        "WBBKKKPPW",
+        "WBBKKKPPW",
+        "WWWWWWWWW"
+      ],
+      "rooms": {
+        "S": {
+          "name": "Salon",
+          "floor": {
+            "pattern": "planks",
+            "color": "#f3ebc8"
+          }
+        },
+        "A": {
+          "name": "Chambre d'amis",
+          "floor": {
+            "pattern": "planks",
+            "color": "#eee8d2"
+          }
+        },
+        "B": {
+          "name": "Salle de bains",
+          "floor": {
+            "pattern": "planks",
+            "color": "#efe9cf"
+          }
+        },
+        "K": {
+          "name": "Cuisine",
+          "floor": {
+            "pattern": "planks",
+            "color": "#f3ebc8"
+          }
+        },
+        "P": {
+          "name": "Chambre principale",
+          "floor": {
+            "pattern": "planks",
+            "color": "#eee8d2"
+          }
+        },
+        "W": {
+          "name": "Bois",
+          "floor": {
+            "pattern": "forest",
+            "color": "#eba66a"
+          },
+          "label": [
+            8,
+            7
+          ]
+        }
+      },
+      "objects": [
+        {
+          "type": "tree",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "tree",
+          "cells": [
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "tree",
+          "cells": [
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              8,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              8,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "tv",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "plant",
+          "cells": [
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "shelf",
+          "cells": [
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "color": "#fbf8ee"
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "cells": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "armchair",
+          "cells": [
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "bed",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "color": "#fbf8ee"
+        }
+      ],
+      "windows": [
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            6,
+            1
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "side": "bottom"
+        }
+      ],
+      "suspects": [
+        {
+          "id": "A",
+          "name": "Alexander",
+          "clue": "Il était à côté d'une table.",
+          "color": "#e9a07a",
+          "tags": [
+            "homme",
+            "barbe"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Bill",
+          "clue": "Il était dans la cuisine.",
+          "color": "#a8746a",
+          "tags": [
+            "homme"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Conrad",
+          "clue": "Il était à côté d'un arbre ou d'une plante.",
+          "color": "#d9b34a",
+          "tags": [
+            "homme",
+            "cheveux blancs"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Delilah",
+          "clue": "Elle était seule.",
+          "color": "#eea98e",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Eva",
+          "clue": "C'était la seule personne sur un lit.",
+          "color": "#efb05a",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "France",
+          "clue": "Elle était devant une fenêtre.",
+          "color": "#c9c07a",
+          "tags": [
+            "femme"
+          ]
+        },
+        {
+          "id": "G",
+          "name": "Gordon",
+          "clue": "Il était dans le salon, dans la même ligne ou colonne que la TV.",
+          "color": "#e9a891",
+          "tags": [
+            "homme",
+            "barbe"
+          ]
+        },
+        {
+          "id": "H",
+          "name": "Henrietta",
+          "clue": "Elle était à côté d'un lit. Elle était au nord d'Eva.",
+          "color": "#c7b6d9",
+          "tags": [
+            "femme",
+            "lunettes"
+          ]
+        }
+      ],
+      "victim": {
+        "id": "V",
+        "name": "Vin",
+        "clue": "La victime. Il était seul avec le meurtrier.",
+        "color": "#8a5a4a",
+        "tags": [
+          "homme",
+          "barbe"
+        ]
+      },
+      "rules": [
+        "Une seule personne était dans un fauteuil.",
+        "Il n'y avait pas de pièce vide."
+      ],
+      "solution": {
+        "G": [
+          0,
+          1
+        ],
+        "A": [
+          1,
+          4
+        ],
+        "H": [
+          2,
+          6
+        ],
+        "F": [
+          3,
+          0
+        ],
+        "C": [
+          4,
+          3
+        ],
+        "B": [
+          5,
+          5
+        ],
+        "E": [
+          6,
+          7
+        ],
+        "D": [
+          7,
+          2
+        ],
+        "V": [
+          8,
+          8
+        ]
+      }
     }
   ]
 }

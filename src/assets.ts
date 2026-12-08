@@ -46,6 +46,12 @@ export const ICONS: Partial<Record<ObjectType, string>> = {
     <rect x="23" y="28" width="28" height="22" fill="#fff" stroke-width="2"/>
     <path d="M23 35H51M23 42H51M32 28V50M42 28V50" stroke-width="1.5"/>
     <rect x="57" y="28" width="9" height="22" fill="#fff" stroke-width="2"/><rect x="69" y="28" width="9" height="22" fill="#fff" stroke-width="2"/></g>`,
+  tree: `<g stroke="#5a2a14" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="50" cy="86" rx="26" ry="7" fill="#2b2530" stroke="none" opacity=".2"/>
+    <rect x="44" y="70" width="12" height="16" rx="2" fill="#8a4b2a"/>
+    <path d="M22 66Q22 54 34 54H66Q78 54 78 66Q78 74 66 74H34Q22 74 22 66Z" fill="#c85a2e"/>
+    <path d="M27 48Q27 36 38 36H62Q73 36 73 48Q73 56 62 56H38Q27 56 27 48Z" fill="#d4683a"/>
+    <path d="M33 30Q33 14 50 12Q67 14 67 30Q67 38 58 38H42Q33 38 33 30Z" fill="#df7a48"/></g>`,
 };
 
 /** Couleurs par défaut des objets dessinés en forme libre (multi-cases). */

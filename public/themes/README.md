@@ -28,12 +28,12 @@ public/themes/
 
 - **objects** : une image par type d'objet. Types : `armchair` (fauteuil), `rug` (tapis), `bed` (lit),
   `table`, `tv`, `plant` (plante), `shelf` (étagère), `box` (carton), `register` (caisse enregistreuse),
-  `counter` (comptoir).
+  `counter` (comptoir), `tree` (arbre).
   - Une image d'objet sur une case est dessinée dans un carré de 100×100.
   - Un objet sur plusieurs cases (table 1×3, tapis 2×2…) reçoit l'image étirée sur toute sa surface ; s'il n'est pas
     rectangulaire (comptoir en L), l'image est répétée case par case.
   - Un lit est à dessiner **vertical, tête en haut** (proportions 1×2) : l'appli le tourne selon son orientation.
-- **floors** : une texture par motif de sol (`planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`),
+- **floors** : une texture par motif de sol (`planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`, `forest`),
   idéalement en niveaux de gris et carrée (une case). Elle est multipliée par la couleur de la pièce.
 - Tout ce qui n'est pas listé retombe sur les dessins intégrés.
 - SVG ou PNG (fond transparent) conviennent.

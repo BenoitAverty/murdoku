@@ -6,7 +6,8 @@
     "plant": "plant.svg",
     "shelf": "shelf.svg",
     "box": "box.svg",
-    "register": "register.svg"
+    "register": "register.svg",
+    "tree": "tree.svg"
   },
   "floors": {}
 }
