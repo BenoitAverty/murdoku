@@ -1,0 +1,60 @@
+# Murdoku
+
+Version numérique, pour jouer chacun sur son appareil, du jeu de logique Murdoku : placer chaque personne sur une
+grille découpée en pièces (une par ligne, une par colonne) puis trouver le meurtrier.
+
+Site 100 % statique (Vite + TypeScript, rendu SVG), déployé sur GitHub Pages.
+
+## Puzzles
+
+Le dépôt ne contient qu'un puzzle de démonstration original (`src/puzzles/demo.json`). Les puzzles des livres sont
+sous droits : ils ne sont **jamais** versionnés ici. On les garde dans un fichier JSON à part, que chacun charge dans
+l'appli (bouton « Charger un fichier de puzzles ») ; il reste dans le navigateur de l'appareil.
+
+### Format (`murdoku/1`)
+
+```jsonc
+{
+  "format": "murdoku/1",
+  "title": "Nom du recueil",
+  "puzzles": [{
+    "id": "v1-01",                // unique
+    "number": 1,
+    "title": "Votre première affaire",
+    "intro": "Texte d'ambiance",
+    "layout": ["SSSCCC", "..."],  // une chaîne par ligne, une lettre par case = clé de pièce
+    "rooms": {
+      "S": { "name": "Salon", "floor": { "pattern": "bigtiles", "color": "#cfe9dc" }, "label": [2, 1] }
+    },
+    "objects": [
+      { "type": "bed", "cells": [[1, 4], [2, 4]] }   // [ligne, colonne] depuis 0 ; pour un lit, la tête d'abord
+    ],
+    "windows": [{ "cell": [0, 1], "side": "top" }],
+    "suspects": [{ "id": "A", "name": "Axel", "clue": "Il était devant une fenêtre.", "color": "#b5533c" }],
+    "victim": { "id": "V", "name": "Vincent", "clue": "La victime…" },
+    "solution": { "A": [0, 1], "V": [3, 3] }       // optionnel
+  }]
+}
+```
+
+- Sols : `planks`, `tiles`, `bigtiles`, `checker`, `diamonds`, `bricks`.
+- Objets occupables : `armchair`, `rug`, `bed`. Inoccupables : `table`, `tv`, `plant`, `shelf`, `box`,
+  `register`, `counter`.
+- `label` (optionnel) : case sous laquelle poser l'étiquette de la pièce.
+
+Vérifier un fichier : `node scripts/validate.ts mon-fichier.json` (Node 22.18+).
+
+## Développement
+
+```sh
+npm install
+npm run dev       # serveur local
+npm run validate  # vérifie les puzzles du dépôt
+npm run build     # site statique dans dist/
+```
+
+## Hébergement
+
+Le workflow `.github/workflows/pages.yml` publie `dist/` sur GitHub Pages à chaque push sur `main`. Sur un compte
+GitHub gratuit, il faut que le dépôt soit public, puis activer Pages avec la source « GitHub Actions »
+(Settings → Pages).

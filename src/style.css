@@ -1,0 +1,46 @@
+:root {
+  --ink: #2b2530;
+  --paper: #f6f3f7;
+  --accent: #5b2a86;
+  --red: #c0392b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--accent); color: #fff; }
+.top h1 { margin: 0; font: 700 1.4rem/1.2 'Rockwell', 'Roboto Slab', Georgia, serif; }
+.back { color: #fff; text-decoration: none; font-size: 1.6rem; padding: 0 6px; }
+
+.home { max-width: 640px; margin: 0 auto; padding: 16px; }
+.home h2 { font: 700 1.1rem 'Rockwell', 'Roboto Slab', Georgia, serif; display: flex; align-items: baseline; gap: 10px; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.list a { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #fff; border-radius: 12px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px #0002; font-weight: 600; }
+.list .num { display: inline-grid; place-items: center; min-width: 2em; height: 2em; border-radius: 50%; background: var(--accent); color: #fff; font-size: .85rem; }
+.load { margin-top: 28px; }
+.button { display: inline-block; padding: 12px 18px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+.link { background: none; border: none; color: var(--red); text-decoration: underline; cursor: pointer; font-size: .85rem; }
+.hint { color: #6b6375; font-size: .9rem; }
+.errors { color: var(--red); }
+
+.puzzle { display: grid; gap: 16px; padding: 12px; grid-template-columns: 1fr; }
+.board { display: flex; justify-content: center; }
+.grid { width: 100%; max-width: min(720px, calc(100vh - 80px)); height: auto; touch-action: manipulation; }
+.grid .room-label text { font: 700 17px 'Rockwell', 'Roboto Slab', Georgia, serif; fill: var(--ink); letter-spacing: .5px; }
+.grid .cell { fill: transparent; }
+@media (min-width: 900px) {
+  .puzzle { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+}
+
+.intro { font-style: italic; margin: 4px 0 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.card { margin: 0; display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: start; background: #fff; padding: 8px; border-radius: 10px; box-shadow: 0 1px 3px #0002; }
+.photo { width: 56px; height: 64px; background: #fff; padding: 4px 4px 10px; box-shadow: 0 1px 2px #0004; }
+.photo span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--bg); color: #fff; font: 700 1.5rem Georgia, serif; }
+.name { font: italic 700 1.15rem 'Segoe Script', 'Brush Script MT', cursive; }
+.clue { margin: 2px 0 0; font-size: .85rem; line-height: 1.25; }
+.victim .photo span { position: relative; }
+.victim .photo span::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--red); font-size: 2.4rem; opacity: .85; }
+.victim .name { color: var(--red); }
